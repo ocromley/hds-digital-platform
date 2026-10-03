@@ -1,5 +1,2 @@
-import { PageShell } from "../../components/page-shell";
-
-export default function Page() {
-  return <PageShell eyebrow="Територіальна структура" title="Регіони"><p>Розділ регіональних організацій ХДС із подальшим підключенням інтерактивної карти України.</p></PageShell>;
-}
+export const metadata={title:"Регіони"};
+export default function RegionsPage(){return <main><section className="page-hero container"><p className="eyebrow">Територіальна структура</p><h1>Регіони</h1><div className="page-intro"><p>Публічна карта показуватиме лише перевірену інформацію про регіональні організації та офіційні контактні дані.</p></div></section><section className="section container"><div className="map-placeholder"><div className="map-symbol" aria-hidden="true">UA</div><div><p className="eyebrow">GIS module</p><h2>Інтерактивна карта України</h2><p>На наступному етапі цей блок буде підключено до геопросторового шару. Персональні дані членів партії на публічній карті не відображатимуться.</p></div></div></section></main>}

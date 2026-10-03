@@ -1,5 +1,3 @@
-import { PageShell } from "../../components/page-shell";
-
-export default function Page() {
-  return <PageShell eyebrow="Офіційні матеріали" title="Документи"><p>Єдиний каталог оприлюднених статутних, програмних, організаційних та інших офіційних документів.</p></PageShell>;
-}
+export const metadata={title:"Документи"};
+const groups=["Статутні документи","Програмні документи","Стратегічні матеріали","Організаційні документи"];
+export default function DocumentsPage(){return <main><section className="page-hero container"><p className="eyebrow">Офіційні матеріали</p><h1>Документи</h1><div className="page-intro"><p>Єдиний каталог оприлюднених документів ХДС. До запуску тут не публікуються неперевірені або неофіційні редакції.</p></div></section><section className="section container"><div className="document-list">{groups.map((name,i)=><div className="document-row" key={name}><span>0{i+1}</span><h2>{name}</h2><p>Матеріали буде додано після редакційної та правової перевірки.</p></div>)}</div></section></main>}

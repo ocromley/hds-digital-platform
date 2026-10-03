@@ -1,5 +1,3 @@
-import { PageShell } from "../../components/page-shell";
-
-export default function Page() {
-  return <PageShell eyebrow="Інформаційний центр" title="Новини"><p>Офіційні новини, повідомлення, заяви та матеріали пресслужби.</p></PageShell>;
-}
+import { ContentCard } from "../../components/content-card";
+export const metadata = { title: "Новини" };
+export default function NewsPage(){return <main><section className="page-hero container"><p className="eyebrow">Інформаційний центр</p><h1>Новини</h1><div className="page-intro"><p>Офіційні новини, повідомлення, заяви та матеріали пресслужби. Публікації з’являться після підключення редакційної CMS.</p></div></section><section className="section container"><div className="content-grid"><ContentCard type="Новини" date="—" title="Місце для першої офіційної публікації" href="/news"/><ContentCard type="Заяви" date="—" title="Офіційні заяви — окремий тип матеріалів" href="/news"/><ContentCard type="Пресслужба" date="—" title="Матеріали для медіа та повідомлення" href="/news"/></div></section></main>}
