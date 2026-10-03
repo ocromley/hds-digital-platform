@@ -1,0 +1,35 @@
+import Link from "next/link";
+
+const nav = [
+  ["Про ХДС", "/about"],
+  ["Цінності", "/values"],
+  ["Програма", "/program"],
+  ["Стратегія", "/strategy"],
+  ["Команда", "/team"],
+  ["Регіони", "/regions"],
+  ["Новини", "/news"],
+  ["Документи", "/documents"],
+];
+
+export function SiteHeader() {
+  return (
+    <header className="site-header">
+      <div className="container header-inner">
+        <Link className="brand" href="/" aria-label="ХДС — головна">
+          <span className="brand-mark" aria-hidden="true">ХДС</span>
+          <span className="brand-name">Християнсько-<br />Демократичний Союз</span>
+        </Link>
+        <nav className="desktop-nav" aria-label="Головна навігація">
+          {nav.map(([label, href]) => <Link key={href} href={href}>{label}</Link>)}
+        </nav>
+        <div className="header-actions">
+          <Link className="text-link" href="/contacts">Контакти</Link>
+          <Link className="button button-small" href="/join">Приєднатися</Link>
+        </div>
+      </div>
+      <nav className="mobile-nav container" aria-label="Мобільна навігація">
+        {nav.map(([label, href]) => <Link key={href} href={href}>{label}</Link>)}
+      </nav>
+    </header>
+  );
+}
