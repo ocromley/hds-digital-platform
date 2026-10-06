@@ -740,42 +740,6 @@ img {
   font-size: 34px;
 }
 
-/* -------------------------------------------------------
-   FOOTER
-------------------------------------------------------- */
-
-.site-footer {
-  background: #0d1628;
-  color: rgba(255, 255, 255, 0.72);
-}
-
-.site-footer-inner {
-  display: grid;
-  grid-template-columns: 1.3fr 0.7fr;
-  gap: 70px;
-  padding-top: 65px;
-  padding-bottom: 65px;
-}
-
-.site-footer h2,
-.site-footer h3,
-.site-footer strong {
-  color: var(--white);
-}
-
-.site-footer a {
-  color: rgba(255, 255, 255, 0.78);
-}
-
-.site-footer a:hover {
-  color: var(--gold-light);
-}
-
-.footer-bottom {
-  padding: 20px 0;
-  border-top: 1px solid rgba(255, 255, 255, 0.12);
-  font-size: 12px;
-}
 
 /* -------------------------------------------------------
    RESPONSIVE
@@ -853,10 +817,6 @@ img {
   .information-feature,
   .information-card {
     min-height: auto;
-  }
-
-  .site-footer-inner {
-    grid-template-columns: 1fr;
   }
 }
 
