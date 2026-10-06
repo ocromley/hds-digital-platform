@@ -19,7 +19,7 @@ export function SiteHeader() {
       <div className="container header-inner">
         <Link className="brand" href="/" aria-label="ХДС — головна">
           <span className="brand-mark" aria-hidden="true">
-            <img src="/brand/hds-symbol.svg" alt="" />
+            <img src="/brand/hds-symbol-gold.svg" alt="" />
           </span>
 
           <span className="brand-name">
