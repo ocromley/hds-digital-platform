@@ -48,13 +48,19 @@ export function SiteHeader() {
         </div>
       </div>
 
-      <nav className="mobile-nav container" aria-label="Мобільна навігація">
-        {mobileNav.map(([label, href]) => (
-          <Link key={href} href={href}>
-            {label}
-          </Link>
-        ))}
-      </nav>
+      <div className="mobile-menu container">
+  <details>
+    <summary>Меню</summary>
+
+    <nav className="mobile-menu-links" aria-label="Мобільна навігація">
+      {mobileNav.map(([label, href]) => (
+        <Link key={href} href={href}>
+          {label}
+        </Link>
+      ))}
+    </nav>
+  </details>
+</div>
     </header>
   );
 }

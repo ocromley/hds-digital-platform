@@ -1022,10 +1022,27 @@ img {
   padding: 0 20px;
 }
 
-.mobile-nav {
+.mobile-menu {
   display: none;
+
+}
+.mobile-menu details {
+  width: 100%;
 }
 
+.mobile-menu summary {
+  list-style: none;
+  cursor: pointer;
+}
+
+.mobile-menu summary::-webkit-details-marker {
+  display: none;
+  .mobile-menu summary:focus-visible {
+  outline: 2px solid var(--gold);
+  outline-offset: 2px;
+}
+
+}
 /* Tablet / smaller desktop */
 
 @media (max-width: 1180px) {
@@ -1046,27 +1063,58 @@ img {
   .header-actions {
     margin-left: auto;
   }
+  .mobile-menu {
+    display: block;
+    border-top: 1px solid var(--line);
+  }
 
-  .mobile-nav {
+  .mobile-menu summary {
+    position: relative;
     display: flex;
     min-height: 52px;
     align-items: center;
-    gap: 24px;
-    overflow-x: auto;
+    justify-content: space-between;
+    border: 0;
+    outline: 0;
+    color: var(--navy);
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+
+  .mobile-menu summary::after {
+    content: "+";
+    color: var(--gold);
+    font-size: 22px;
+    font-weight: 400;
+    line-height: 1;
+  }
+
+  .mobile-menu details[open] summary::after {
+    content: "−";
+  }
+
+  .mobile-menu-links {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    padding: 4px 0 22px;
     border-top: 1px solid var(--line);
-    white-space: nowrap;
-    scrollbar-width: none;
   }
 
-  .mobile-nav::-webkit-scrollbar {
-    display: none;
-  }
-
-  .mobile-nav a {
-    flex: 0 0 auto;
+  .mobile-menu-links a {
+    padding: 13px 12px 13px 0;
+    border-bottom: 1px solid var(--line);
     color: var(--text);
     font-size: 13px;
+    line-height: 1.35;
+    text-decoration: none;
   }
+
+  .mobile-menu-links a:hover {
+    color: var(--gold);
+  }
+
 }
 
 /* Mobile */
@@ -1112,15 +1160,7 @@ img {
     font-size: 12px;
   }
 
-  .mobile-nav {
-    min-height: 48px;
-    gap: 20px;
   }
-
-  .mobile-nav a {
-    font-size: 12px;
-  }
-}
 
 
 /* =======================================================
