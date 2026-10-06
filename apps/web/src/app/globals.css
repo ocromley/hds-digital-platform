@@ -76,11 +76,13 @@ img {
   height: 60px;
   display: grid;
   place-items: center;
-  border: 1px solid var(--navy);
-  color: var(--navy);
-  font-weight: 800;
-  font-size: 22px;
-  letter-spacing: 0.05em;
+  flex: 0 0 auto;
+}
+
+.brand-mark img {
+  display: block;
+  width: 100%;
+  height: 100%;
 }
 
 .brand-name {

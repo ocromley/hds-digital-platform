@@ -19,8 +19,9 @@ export function SiteHeader() {
       <div className="container header-inner">
         <Link className="brand" href="/" aria-label="ХДС — головна">
           <span className="brand-mark" aria-hidden="true">
-            ХДС
+            <img src="/brand/hds-symbol.svg" alt="" />
           </span>
+
           <span className="brand-name">
             Християнсько-
             <br />
@@ -40,6 +41,7 @@ export function SiteHeader() {
           <Link className="text-link" href="/contacts">
             Контакти
           </Link>
+
           <Link className="button button-small" href="/join">
             Приєднатися
           </Link>
