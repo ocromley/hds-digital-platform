@@ -39,6 +39,8 @@ const contactPrinciples = [
 
 export const metadata = {
   title: "Контакти",
+  description:
+    "Офіційні канали зв’язку з Християнсько-Демократичним Союзом: загальні звернення, пресслужба та перевірені контакти регіональних організацій.",
 };
 
 export default function ContactsPage() {

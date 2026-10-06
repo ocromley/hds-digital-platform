@@ -44,6 +44,8 @@ const publicationPrinciples = [
 
 export const metadata = {
   title: "Документи",
+  description:
+    "Офіційні документи Християнсько-Демократичного Союзу: статутні, програмні, стратегічні та організаційні матеріали.",
 };
 
 export default function DocumentsPage() {

@@ -39,6 +39,8 @@ const publicationPrinciples = [
 
 export const metadata = {
   title: "Регіони",
+  description:
+    "Інформація про територіальну структуру Християнсько-Демократичного Союзу, регіональні організації та роботу на рівні громад.",
 };
 
 export default function RegionsPage() {

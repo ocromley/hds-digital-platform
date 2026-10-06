@@ -39,6 +39,8 @@ const editorialPrinciples = [
 
 export const metadata = {
   title: "Новини",
+  description:
+    "Офіційні новини, заяви, повідомлення та матеріали пресслужби Християнсько-Демократичного Союзу.",
 };
 
 export default function NewsPage() {

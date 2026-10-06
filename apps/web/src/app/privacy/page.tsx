@@ -44,6 +44,8 @@ const informationSections = [
 
 export const metadata = {
   title: "Захист персональних даних",
+  description:
+    "Інформація про принципи обробки, використання та захисту персональних даних у цифрових сервісах Християнсько-Демократичного Союзу.",
 };
 
 export default function PrivacyPage() {

@@ -39,6 +39,8 @@ const participationPrinciples = [
 
 export const metadata = {
   title: "Приєднатися",
+  description:
+    "Інформація про участь у діяльності Християнсько-Демократичного Союзу, офіційні канали звернення та організаційні засади участі.",
 };
 
 export default function JoinPage() {
