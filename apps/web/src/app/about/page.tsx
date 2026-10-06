@@ -1,6 +1,12 @@
 import Link from "next/link";
 import { PageShell } from "../../components/page-shell";
 
+export const metadata = {
+  title: "Про ХДС",
+  description:
+    "Про Християнсько-Демократичний Союз: засади християнської демократії, цінності, організаційна структура, програма та стратегічні документи.",
+};
+
 const principles = [
   {
     number: "01",

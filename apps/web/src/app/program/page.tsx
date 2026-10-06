@@ -1,6 +1,12 @@
 import Link from "next/link";
 import { PageShell } from "../../components/page-shell";
 
+export const metadata = {
+  title: "Програма",
+  description:
+    "Програмні напрями Християнсько-Демократичного Союзу: людина і суспільство, держава і право, економіка, громади, безпека та європейський розвиток України.",
+};
+
 const programDirections = [
   {
     number: "01",

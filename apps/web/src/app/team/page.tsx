@@ -1,6 +1,12 @@
 import Link from "next/link";
 import { PageShell } from "../../components/page-shell";
 
+export const metadata = {
+  title: "Команда",
+  description:
+    "Інформація про керівництво, статутні органи та організаційну структуру Християнсько-Демократичного Союзу на центральному, регіональному та місцевому рівнях.",
+};
+
 const organizationLevels = [
   {
     number: "01",

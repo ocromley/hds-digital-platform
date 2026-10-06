@@ -1,6 +1,12 @@
 import Link from "next/link";
 import { PageShell } from "../../components/page-shell";
 
+export const metadata = {
+  title: "Стратегія",
+  description:
+    "Стратегічні напрями Християнсько-Демократичного Союзу: сильні інституції, безпека, людський розвиток, економічна спроможність, громади та європейська Україна.",
+};
+
 const strategicDirections = [
   {
     number: "01",

@@ -1,6 +1,12 @@
 import Link from "next/link";
 import { PageShell } from "../../components/page-shell";
 
+export const metadata = {
+  title: "Цінності",
+  description:
+    "Ціннісні засади Християнсько-Демократичного Союзу: гідність людини, свобода і відповідальність, солідарність, субсидіарність та верховенство права.",
+};
+
 const values = [
   {
     number: "01",
