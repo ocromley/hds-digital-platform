@@ -1,9 +1,6 @@
-import {
-  getPublicationBySlug,
-  getPublishedPublications,
-  getPublicationsByType,
-  type Publication,
-  type PublicationType,
+import type {
+  Publication,
+  PublicationType,
 } from "./publications";
 
 export type PublicationRepository = {
@@ -12,16 +9,4 @@ export type PublicationRepository = {
   getByType(type: PublicationType): Promise<Publication[]>;
 };
 
-export const publicationRepository: PublicationRepository = {
-  async getPublished() {
-    return getPublishedPublications();
-  },
-
-  async getBySlug(slug) {
-    return getPublicationBySlug(slug);
-  },
-
-  async getByType(type) {
-    return getPublicationsByType(type);
-  },
-};
+export { localPublicationRepository as publicationRepository } from "./publication-local-repository";
