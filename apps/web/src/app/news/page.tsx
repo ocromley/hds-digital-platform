@@ -1,10 +1,10 @@
-﻿import Link from "next/link";
+import Link from "next/link";
 import { PageShell } from "../../components/page-shell";
 import {
   formatPublicationDate,
   getPublicationTypeLabel,
-  getPublishedPublications,
 } from "../../lib/publications";
+import { publicationRepository } from "../../lib/publication-repository";
 
 const publicationTypes = [
   {
@@ -49,7 +49,7 @@ export const metadata = {
 };
 
 export default function NewsPage() {
-  const publishedPublications = getPublishedPublications();
+  const publishedPublications = publicationRepository.getPublished();
 
   return (
     <>

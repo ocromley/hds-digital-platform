@@ -3,10 +3,9 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import {
   formatPublicationDate,
-  getPublicationBySlug,
   getPublicationTypeLabel,
-  getPublishedPublications,
 } from "../../../lib/publications";
+import { publicationRepository } from "../../../lib/publication-repository";
 
 type PublicationPageProps = {
   params: Promise<{
@@ -16,7 +15,7 @@ type PublicationPageProps = {
 
 
 export function generateStaticParams() {
-  return getPublishedPublications().map((publication) => ({
+  return publicationRepository.getPublished().map((publication) => ({
     slug: publication.slug,
   }));
 }
@@ -25,7 +24,7 @@ export async function generateMetadata({
   params,
 }: PublicationPageProps): Promise<Metadata> {
   const { slug } = await params;
-  const publication = getPublicationBySlug(slug);
+  const publication = publicationRepository.getBySlug(slug);
 
   if (!publication) {
     return {
@@ -44,7 +43,7 @@ export default async function PublicationPage({
   params,
 }: PublicationPageProps) {
   const { slug } = await params;
-  const publication = getPublicationBySlug(slug);
+  const publication = publicationRepository.getBySlug(slug);
 
   if (!publication) {
     notFound();
