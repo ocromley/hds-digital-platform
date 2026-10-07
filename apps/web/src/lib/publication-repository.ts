@@ -1,7 +1,7 @@
 import type {
   Publication,
   PublicationType,
-} from "./publications";
+} from "./publication-model";
 
 export type PublicationRepository = {
   getPublished(): Promise<Publication[]>;

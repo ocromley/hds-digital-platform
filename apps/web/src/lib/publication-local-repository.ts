@@ -2,7 +2,7 @@ import {
   getPublicationBySlug,
   getPublishedPublications,
   getPublicationsByType,
-} from "./publications";
+} from "./publication-local-data";
 import type { PublicationRepository } from "./publication-repository";
 
 export const localPublicationRepository: PublicationRepository = {
