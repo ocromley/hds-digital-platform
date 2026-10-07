@@ -4,7 +4,7 @@ import { notFound } from "next/navigation";
 import {
   formatPublicationDate,
   getPublicationTypeLabel,
-} from "../../../lib/publications";
+} from "../../../lib/publication-display";
 import { publicationRepository } from "../../../lib/publication-repository";
 
 type PublicationPageProps = {

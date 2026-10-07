@@ -3,7 +3,7 @@ import { PageShell } from "../../components/page-shell";
 import {
   formatPublicationDate,
   getPublicationTypeLabel,
-} from "../../lib/publications";
+} from "../../lib/publication-display";
 import { publicationRepository } from "../../lib/publication-repository";
 
 const publicationTypes = [
