@@ -23,9 +23,8 @@ export function SiteHeader() {
           </span>
 
           <span className="brand-name">
-            Християнсько-
-            <br />
-            Демократичний Союз
+            <span>Християнсько-</span>
+            <span>Демократичний Союз</span>
           </span>
         </Link>
 
