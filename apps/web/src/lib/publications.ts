@@ -1,32 +1,18 @@
-export const publicationTypes = [
-  "news",
-  "statement",
-  "press",
-] as const;
+import type {
+  Publication,
+  PublicationType,
+} from "./publication-model";
 
-export type PublicationType = (typeof publicationTypes)[number];
+export {
+  publicationStatuses,
+  publicationTypes,
+} from "./publication-model";
 
-export const publicationStatuses = [
-  "draft",
-  "published",
-  "archived",
-] as const;
-
-export type PublicationStatus = (typeof publicationStatuses)[number];
-
-export type Publication = {
-  slug: string;
-  type: PublicationType;
-  status: PublicationStatus;
-  title: string;
-  excerpt: string;
-  publishedAt: string;
-  author?: string;
-  source?: string;
-  content: string[];
-  seoTitle?: string;
-  seoDescription?: string;
-};
+export type {
+  Publication,
+  PublicationStatus,
+  PublicationType,
+} from "./publication-model";
 
 export const publicationTypeLabels: Record<PublicationType, string> = {
   news: "Новини",
