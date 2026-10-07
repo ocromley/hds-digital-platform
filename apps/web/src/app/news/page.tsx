@@ -48,8 +48,8 @@ export const metadata = {
     "Офіційні новини, заяви, повідомлення та матеріали пресслужби Християнсько-Демократичного Союзу.",
 };
 
-export default function NewsPage() {
-  const publishedPublications = publicationRepository.getPublished();
+export default async function NewsPage() {
+  const publishedPublications = await publicationRepository.getPublished();
 
   return (
     <>

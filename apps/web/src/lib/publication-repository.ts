@@ -7,21 +7,21 @@ import {
 } from "./publications";
 
 export type PublicationRepository = {
-  getPublished(): Publication[];
-  getBySlug(slug: string): Publication | undefined;
-  getByType(type: PublicationType): Publication[];
+  getPublished(): Promise<Publication[]>;
+  getBySlug(slug: string): Promise<Publication | undefined>;
+  getByType(type: PublicationType): Promise<Publication[]>;
 };
 
 export const publicationRepository: PublicationRepository = {
-  getPublished() {
+  async getPublished() {
     return getPublishedPublications();
   },
 
-  getBySlug(slug) {
+  async getBySlug(slug) {
     return getPublicationBySlug(slug);
   },
 
-  getByType(type) {
+  async getByType(type) {
     return getPublicationsByType(type);
   },
 };

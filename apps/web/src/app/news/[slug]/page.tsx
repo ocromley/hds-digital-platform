@@ -14,8 +14,8 @@ type PublicationPageProps = {
 };
 
 
-export function generateStaticParams() {
-  return publicationRepository.getPublished().map((publication) => ({
+export async function generateStaticParams() {
+  return (await publicationRepository.getPublished()).map((publication) => ({
     slug: publication.slug,
   }));
 }
@@ -24,7 +24,7 @@ export async function generateMetadata({
   params,
 }: PublicationPageProps): Promise<Metadata> {
   const { slug } = await params;
-  const publication = publicationRepository.getBySlug(slug);
+  const publication = await publicationRepository.getBySlug(slug);
 
   if (!publication) {
     return {
@@ -43,7 +43,7 @@ export default async function PublicationPage({
   params,
 }: PublicationPageProps) {
   const { slug } = await params;
-  const publication = publicationRepository.getBySlug(slug);
+  const publication = await publicationRepository.getBySlug(slug);
 
   if (!publication) {
     notFound();
