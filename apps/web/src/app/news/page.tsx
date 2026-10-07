@@ -1,6 +1,10 @@
-import Link from "next/link";
+﻿import Link from "next/link";
 import { PageShell } from "../../components/page-shell";
-import { getPublishedPublications } from "../../lib/publications";
+import {
+  formatPublicationDate,
+  getPublicationTypeLabel,
+  getPublishedPublications,
+} from "../../lib/publications";
 
 const publicationTypes = [
   {
@@ -150,17 +154,12 @@ export default function NewsPage() {
           {publishedPublications.length > 0 ? (
             <div className="content-grid">
               {publishedPublications.map((publication) => {
-                const typeLabel = {
-                  news: "Новини",
-                  statement: "Заяви",
-                  press: "Пресслужба",
-                }[publication.type];
-
-                const publicationDate = new Intl.DateTimeFormat("uk-UA", {
-                  day: "2-digit",
-                  month: "long",
-                  year: "numeric",
-                }).format(new Date(publication.publishedAt));
+                const typeLabel = getPublicationTypeLabel(
+                  publication.type,
+                );
+                const publicationDate = formatPublicationDate(
+                  publication.publishedAt,
+                );
 
                 return (
                   <article className="content-card" key={publication.slug}>

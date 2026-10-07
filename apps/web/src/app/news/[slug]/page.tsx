@@ -2,7 +2,9 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import {
+  formatPublicationDate,
   getPublicationBySlug,
+  getPublicationTypeLabel,
   getPublishedPublications,
 } from "../../../lib/publications";
 
@@ -12,11 +14,6 @@ type PublicationPageProps = {
   }>;
 };
 
-const publicationTypeLabels = {
-  news: "Новини",
-  statement: "Заяви",
-  press: "Пресслужба",
-} as const;
 
 export function generateStaticParams() {
   return getPublishedPublications().map((publication) => ({
@@ -53,13 +50,10 @@ export default async function PublicationPage({
     notFound();
   }
 
-  const publicationDate = new Intl.DateTimeFormat("uk-UA", {
-    day: "2-digit",
-    month: "long",
-    year: "numeric",
-  }).format(new Date(publication.publishedAt));
-
-  const typeLabel = publicationTypeLabels[publication.type];
+  const publicationDate = formatPublicationDate(
+    publication.publishedAt,
+  );
+  const typeLabel = getPublicationTypeLabel(publication.type);
 
   return (
     <main>

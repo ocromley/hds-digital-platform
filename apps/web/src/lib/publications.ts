@@ -1,4 +1,4 @@
-﻿export const publicationTypes = [
+export const publicationTypes = [
   "news",
   "statement",
   "press",
@@ -26,6 +26,12 @@ export type Publication = {
   content: string[];
   seoTitle?: string;
   seoDescription?: string;
+};
+
+export const publicationTypeLabels: Record<PublicationType, string> = {
+  news: "Новини",
+  statement: "Заяви",
+  press: "Пресслужба",
 };
 
 export const publications: Publication[] = [];
@@ -56,4 +62,20 @@ export function getPublicationsByType(
   return getPublishedPublications().filter(
     (publication) => publication.type === type,
   );
+}
+
+export function getPublicationTypeLabel(
+  type: PublicationType,
+): string {
+  return publicationTypeLabels[type];
+}
+
+export function formatPublicationDate(
+  publishedAt: string,
+): string {
+  return new Intl.DateTimeFormat("uk-UA", {
+    day: "2-digit",
+    month: "long",
+    year: "numeric",
+  }).format(new Date(publishedAt));
 }
