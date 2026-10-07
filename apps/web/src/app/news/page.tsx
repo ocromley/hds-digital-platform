@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { PageShell } from "../../components/page-shell";
+import { getPublishedPublications } from "../../lib/publications";
 
 const publicationTypes = [
   {
@@ -44,6 +45,8 @@ export const metadata = {
 };
 
 export default function NewsPage() {
+  const publishedPublications = getPublishedPublications();
+
   return (
     <>
       <PageShell eyebrow="Інформаційний центр" title="Новини">
@@ -144,49 +147,61 @@ export default function NewsPage() {
             </div>
           </div>
 
-          <div className="content-grid">
-            <article className="content-card">
+          {publishedPublications.length > 0 ? (
+            <div className="content-grid">
+              {publishedPublications.map((publication) => {
+                const typeLabel = {
+                  news: "Новини",
+                  statement: "Заяви",
+                  press: "Пресслужба",
+                }[publication.type];
+
+                const publicationDate = new Intl.DateTimeFormat("uk-UA", {
+                  day: "2-digit",
+                  month: "long",
+                  year: "numeric",
+                }).format(new Date(publication.publishedAt));
+
+                return (
+                  <article className="content-card" key={publication.slug}>
+                    <div className="content-meta">
+                      <span>{typeLabel}</span>
+                      <span>{publicationDate}</span>
+                    </div>
+
+                    <h3>
+                      <Link href={`/news/${publication.slug}`}>
+                        {publication.title}
+                      </Link>
+                    </h3>
+
+                    <p>{publication.excerpt}</p>
+
+                    <Link
+                      className="text-link"
+                      href={`/news/${publication.slug}`}
+                    >
+                      Читати →
+                    </Link>
+                  </article>
+                );
+              })}
+            </div>
+          ) : (
+            <div className="content-card">
               <div className="content-meta">
-                <span>Новини</span>
+                <span>Інформаційний центр</span>
                 <span>—</span>
               </div>
 
-              <h3>Офіційні новини ХДС</h3>
+              <h3>Публікацій поки немає</h3>
 
               <p>
-                Тут відображатимуться актуальні новини та повідомлення про
-                публічну діяльність партії.
+                Офіційні матеріали з’являться в інформаційному центрі
+                після їх публікації редакцією ХДС.
               </p>
-            </article>
-
-            <article className="content-card">
-              <div className="content-meta">
-                <span>Заяви</span>
-                <span>—</span>
-              </div>
-
-              <h3>Офіційні заяви</h3>
-
-              <p>
-                Окремий тип публікацій для офіційних заяв і публічних
-                позицій ХДС.
-              </p>
-            </article>
-
-            <article className="content-card">
-              <div className="content-meta">
-                <span>Пресслужба</span>
-                <span>—</span>
-              </div>
-
-              <h3>Матеріали для медіа</h3>
-
-              <p>
-                Інформаційні повідомлення та матеріали, призначені для
-                журналістів і редакцій.
-              </p>
-            </article>
-          </div>
+            </div>
+          )}
         </section>
 
         <section className="institution-section">
