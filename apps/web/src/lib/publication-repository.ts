@@ -4,6 +4,7 @@ import type {
 } from "./publication-model";
 import { localPublicationRepository } from "./publication-local-repository";
 import { getPublicationSource } from "./publication-source";
+import { createConfiguredCmsPublicationRepository } from "./publication-cms-factory";
 
 export type PublicationRepository = {
   getPublished(): Promise<Publication[]>;
@@ -18,10 +19,8 @@ function createPublicationRepository(): PublicationRepository {
     case "local":
       return localPublicationRepository;
 
-    case "cms":
-      throw new Error(
-        "CMS publication repository is not implemented yet.",
-      );
+   case "cms":
+  return createConfiguredCmsPublicationRepository();
   }
 }
 

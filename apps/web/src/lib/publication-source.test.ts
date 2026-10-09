@@ -18,16 +18,13 @@ test("uses local source when no source is configured", () => {
   }
 });
 
-test("rejects CMS source until integration is enabled", () => {
+test("uses CMS source when configured", () => {
   const previousSource = process.env.PUBLICATION_SOURCE;
 
   try {
     process.env.PUBLICATION_SOURCE = "cms";
 
-    assert.throws(
-      () => getPublicationSource(),
-      /CMS publication source is not configured yet/,
-    );
+    assert.equal(getPublicationSource(), "cms");
   } finally {
     if (previousSource === undefined) {
       delete process.env.PUBLICATION_SOURCE;
