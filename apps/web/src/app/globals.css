@@ -662,6 +662,15 @@ img {
   text-transform: uppercase;
 }
 
+.page-hero .content-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 20px;
+  margin: 28px 0 0;
+  line-height: 1.6;
+}
+
 .content-card h2,
 .content-card h3 {
   margin: 0 0 14px;
