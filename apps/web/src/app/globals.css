@@ -1474,3 +1474,112 @@ img {
     font-size: 30px;
   }
 }
+/* =======================================================
+   PAYLOAD CMS CONTENT
+======================================================= */
+
+.cms-content {
+  width: 100%;
+  max-width: 800px;
+  margin-top: 48px;
+  color: var(--navy);
+  font-size: 18px;
+  line-height: 1.8;
+  overflow-wrap: anywhere;
+}
+
+.cms-content h2,
+.cms-content h3,
+.cms-content h4,
+.cms-content h5,
+.cms-content h6 {
+  margin: 40px 0 18px;
+  color: var(--navy);
+  font-family: "Segoe UI", Arial, sans-serif;
+  font-weight: 700;
+  line-height: 1.25;
+}
+
+.cms-content h2 {
+  font-size: clamp(28px, 3vw, 36px);
+}
+
+.cms-content h3 {
+  font-size: clamp(24px, 2.5vw, 30px);
+}
+
+.cms-content h4 {
+  font-size: 23px;
+}
+
+.cms-content p {
+  margin: 0 0 22px;
+  line-height: 1.8;
+}
+
+.cms-content strong,
+.cms-content b {
+  font-weight: 700;
+}
+
+.cms-content ul,
+.cms-content ol {
+  margin: 20px 0 28px;
+  padding-left: 28px;
+}
+
+.cms-content li {
+  margin-bottom: 10px;
+}
+
+.cms-content a {
+  color: var(--navy);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.cms-content blockquote {
+  margin: 32px 0;
+  padding: 12px 24px;
+  border-left: 4px solid #c99a19;
+  font-style: italic;
+}
+
+.cms-content pre {
+  max-width: 100%;
+  overflow-x: auto;
+}
+
+.cms-content table {
+  display: block;
+  max-width: 100%;
+  overflow-x: auto;
+  border-collapse: collapse;
+}
+
+.cms-content th,
+.cms-content td {
+  padding: 10px 14px;
+  border: 1px solid var(--line);
+}
+
+@media (max-width: 620px) {
+  .cms-content {
+    max-width: 100%;
+    margin-top: 32px;
+    font-size: 16px;
+    line-height: 1.7;
+  }
+
+  .cms-content h2 {
+    font-size: 28px;
+  }
+
+  .cms-content h3 {
+    font-size: 24px;
+  }
+
+  .cms-content p {
+    line-height: 1.7;
+  }
+}

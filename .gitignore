@@ -9,3 +9,11 @@ dist/
 .DS_Store
 coverage/
 *.tsbuildinfo
+
+# Local backups
+backups/
+*.backup
+*.backup-*
+
+# Local editor settings
+.vscode/

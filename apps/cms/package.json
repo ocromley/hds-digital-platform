@@ -1,0 +1,27 @@
+{
+    "name": "@hds/cms",
+    "private": true,
+    "version": "0.1.0",
+    "dependencies": {
+        "@payloadcms/db-postgres": "3.90.2",
+        "@payloadcms/next": "3.90.2",
+        "@payloadcms/richtext-lexical": "3.90.2",
+        "graphql": "16.11.0",
+        "next": "16.3.3",
+        "payload": "3.90.2",
+        "react": "19.2.1",
+        "react-dom": "19.2.1"
+    },
+    "devDependencies": {
+        "@types/node": "22.15.30",
+        "@types/react": "19.1.8",
+        "@types/react-dom": "19.1.6",
+        "typescript": "5.8.3"
+    },
+    "scripts": {
+        "dev": "next dev -p 3001",
+        "build": "next build",
+        "start": "next start -p 3001",
+        "typecheck": "tsc --noEmit"
+    }
+}
