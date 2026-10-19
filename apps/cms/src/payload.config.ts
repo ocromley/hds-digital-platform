@@ -2,6 +2,7 @@ import { buildConfig } from "payload";
 import { postgresAdapter } from "@payloadcms/db-postgres";
 import { Users } from "./collections/Users.ts";
 import { Pages } from "./collections/Pages.ts";
+import { News } from "./collections/News.ts";
 
 export default buildConfig({
   secret: process.env.PAYLOAD_SECRET || "",
@@ -13,5 +14,5 @@ export default buildConfig({
   admin: {
     user: Users.slug,
   },
-  collections: [Users, Pages],
+  collections: [Users, Pages, News],
 });

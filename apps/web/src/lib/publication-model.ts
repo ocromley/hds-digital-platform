@@ -24,6 +24,7 @@ export type Publication = {
   author?: string;
   source?: string;
   content: string[];
+  contentHTML?: string;
   seoTitle?: string;
   seoDescription?: string;
 };

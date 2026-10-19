@@ -25,6 +25,7 @@ export function toPublicPublication(
     author: record.author,
     source: record.source,
     content: record.content,
+    contentHTML: record.contentHTML,
     seoTitle: record.seoTitle,
     seoDescription: record.seoDescription,
   };

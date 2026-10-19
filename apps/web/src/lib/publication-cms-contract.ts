@@ -10,6 +10,7 @@ export type CmsPublicationInput = {
   title: string;
   excerpt: string;
   content: string[];
+  contentHTML?: string;
   publishedAt?: string | null;
   author?: string;
   source?: string;

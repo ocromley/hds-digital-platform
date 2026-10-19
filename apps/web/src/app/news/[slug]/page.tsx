@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import sanitizeHtml from "sanitize-html";
 import { notFound } from "next/navigation";
 import {
   formatPublicationDate,
@@ -76,11 +77,34 @@ export default async function PublicationPage({
       <section className="content-section">
         <div className="container">
           <article className="content-card">
-            {publication.content.map((paragraph, index) => (
-              <p key={`${publication.slug}-${index}`}>
-                {paragraph}
-              </p>
-            ))}
+            {publication.contentHTML?.trim() ? (
+              <div
+                className="cms-content"
+                dangerouslySetInnerHTML={{
+                  __html: sanitizeHtml(publication.contentHTML, {
+                    allowedTags: [
+                      "div", "p", "br",
+                      "h2", "h3", "h4", "h5", "h6",
+                      "strong", "b", "em", "i", "u", "s",
+                      "blockquote", "ul", "ol", "li",
+                      "a", "hr", "code", "pre",
+                      "table", "thead", "tbody", "tr", "th", "td",
+                      "span", "sup", "sub",
+                    ],
+                    allowedAttributes: {
+                      a: ["href", "title", "target", "rel"],
+                    },
+                    allowedSchemes: ["http", "https", "mailto"],
+                  }),
+                }}
+              />
+            ) : (
+              publication.content.map((paragraph, index) => (
+                <p key={`${publication.slug}-${index}`}>
+                  {paragraph}
+                </p>
+              ))
+            )}
 
             {publication.source ? (
               <p>
