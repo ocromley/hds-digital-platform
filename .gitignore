@@ -19,3 +19,4 @@ backups/
 .vscode/
 # Payload CMS uploaded media
 /apps/cms/media/
+/apps/cms/media-backup/

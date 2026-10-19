@@ -125,7 +125,7 @@ export default function Page() {
           <div className="container leadership-grid">
             <div className="leadership-portrait">
               <img
-                src={`${process.env.NEXT_PUBLIC_CMS_URL?.replace(/\/$/, "") || "http://localhost:3002"}/api/media/file/IMG-20260711-WA0005~2.jpg`}
+                src="https://res.cloudinary.com/kbekmdrs/image/upload/v1792435877/hds-media/petro-andrii-vlasiichuk.jpg"
                 alt="Петро-Андрій Власійчук — Голова Християнсько-Демократичного Союзу"
                 width={600}
                 height={800}
@@ -195,4 +195,5 @@ export default function Page() {
     </>
   );
 }
+
 
