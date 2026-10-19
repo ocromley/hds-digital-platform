@@ -17,3 +17,5 @@ backups/
 
 # Local editor settings
 .vscode/
+# Payload CMS uploaded media
+/apps/cms/media/

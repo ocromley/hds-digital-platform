@@ -1,4 +1,4 @@
-﻿import type { CollectionConfig } from "payload";
+import type { CollectionConfig } from "payload";
 import { lexicalEditor, lexicalHTMLField } from "@payloadcms/richtext-lexical";
 
 export const News: CollectionConfig = {
@@ -54,6 +54,15 @@ export const News: CollectionConfig = {
       storeInDB: false,
     }),
     {
+      name: "featuredImage",
+      type: "upload",
+      relationTo: "media",
+      required: false,
+      label: "Головне зображення",
+      admin: {
+        description: "Виберіть фотографію з медіатеки ХДС.",
+      },
+    },    {
       name: "publishedAt",
       type: "date",
       label: "Publication date",
