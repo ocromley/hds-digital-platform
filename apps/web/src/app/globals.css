@@ -1667,3 +1667,70 @@ img {
     font-size: 22px;
   }
 }
+/* HDS LEADERSHIP PROFILE */
+
+.leadership-section {
+  background: var(--navy);
+  color: var(--white);
+}
+
+.leadership-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 380px) minmax(0, 1fr);
+  gap: clamp(40px, 7vw, 110px);
+  align-items: center;
+}
+
+.leadership-portrait {
+  width: 100%;
+  max-width: 380px;
+}
+
+.leadership-portrait img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 8px;
+}
+
+.leadership-content {
+  max-width: 650px;
+}
+
+.leadership-content h2 {
+  margin: 20px 0 30px;
+  color: var(--white);
+  font-size: clamp(38px, 4.5vw, 64px);
+  line-height: 1.08;
+}
+
+.leadership-position {
+  margin: 0 0 24px;
+  color: var(--white);
+  font-size: 22px;
+  font-weight: 600;
+}
+
+.leadership-description {
+  max-width: 540px;
+  margin: 0 0 32px;
+  color: rgba(255, 255, 255, 0.78);
+  font-size: 17px;
+  line-height: 1.8;
+}
+
+@media (max-width: 768px) {
+  .leadership-grid {
+    grid-template-columns: 1fr;
+    gap: 36px;
+  }
+
+  .leadership-portrait {
+    max-width: 340px;
+  }
+
+  .leadership-content h2 {
+    font-size: clamp(36px, 8vw, 48px);
+  }
+}
+

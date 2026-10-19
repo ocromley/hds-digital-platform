@@ -1,4 +1,4 @@
-import Link from "next/link";
+﻿import Link from "next/link";
 import { PageShell } from "../../components/page-shell";
 
 export const metadata = {
@@ -121,9 +121,24 @@ export default function Page() {
           </div>
         </section>
 
-        <section className="institution-section">
-          <div className="container institution-grid">
-            <div>
+        <section className="institution-section leadership-section">
+          <div className="container leadership-grid">
+            <div className="leadership-portrait">
+              <img
+                src="http://localhost:3002/api/media/file/IMG-20260711-WA0005~2.jpg"
+                alt="Петро-Андрій Власійчук — Голова Християнсько-Демократичного Союзу"
+                width={600}
+                height={800}
+                style={{
+                  display: "block",
+                  width: "100%",
+                  height: "auto",
+                  borderRadius: "8px",
+                }}
+              />
+            </div>
+
+            <div className="leadership-content">
               <p className="eyebrow eyebrow-light">Керівництво партії</p>
 
               <h2>
@@ -131,12 +146,10 @@ export default function Page() {
                 <br />
                 Власійчук
               </h2>
-            </div>
 
-            <div className="institution-text">
-              <p className="eyebrow eyebrow-light">Голова партії</p>
+              <p className="leadership-position">Голова партії</p>
 
-              <p>
+              <p className="leadership-description">
                 Петро-Андрій Власійчук — Голова
                 Християнсько-Демократичного Союзу.
               </p>
@@ -147,7 +160,6 @@ export default function Page() {
             </div>
           </div>
         </section>
-
         <section className="section home-documents">
           <div className="container documents-callout">
             <div>
@@ -183,3 +195,4 @@ export default function Page() {
     </>
   );
 }
+
