@@ -1,3 +1,4 @@
+import { cloudinaryStorage } from "payload-storage-cloudinary";
 import { buildConfig } from "payload";
 import { postgresAdapter } from "@payloadcms/db-postgres";
 import { Users } from "./collections/Users.ts";
@@ -16,4 +17,19 @@ export default buildConfig({
     user: Users.slug,
   },
   collections: [Users, Pages, News, Media],
+
+  plugins: [
+    cloudinaryStorage({
+      cloudConfig: {
+        cloud_name: process.env.CLOUDINARY_CLOUD_NAME,
+        api_key: process.env.CLOUDINARY_API_KEY,
+        api_secret: process.env.CLOUDINARY_API_SECRET,
+      },
+      collections: {
+        media: {
+          folder: "hds-media",
+        },
+      },
+    }),
+  ],
 });
