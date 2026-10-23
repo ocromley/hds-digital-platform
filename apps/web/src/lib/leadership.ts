@@ -4,6 +4,7 @@
   position: string;
   biography?: string;
   sortOrder?: number;
+  level?: "central" | "regional" | "local";
   photo?: {
     url?: string;
     alt?: string;

@@ -27,41 +27,70 @@ const organizationLevels = [
   },
 ];
 
+type MemberPhoto = {
+  url?: string;
+  alt?: string;
+};
+
+function getPhoto(
+  photo: MemberPhoto | number | null | undefined
+): string | null {
+  if (photo && typeof photo === "object") {
+    return photo.url || null;
+  }
+
+  return null;
+}
+
+function getPhotoAlt(
+  photo: MemberPhoto | number | null | undefined,
+  name: string
+): string {
+  if (photo && typeof photo === "object" && photo.alt) {
+    return photo.alt;
+  }
+
+  return `Портрет: ${name}`;
+}
+
+function isChairman(position: string): boolean {
+  const normalized = position
+    .trim()
+    .toLocaleLowerCase("uk-UA");
+
+  return (
+    normalized === "голова партії" ||
+    normalized ===
+      "голова християнсько-демократичного союзу"
+  );
+}
+
 export default async function Page() {
   // Отримуємо опубліковані записи з Payload CMS.
   const leadership = await getLeadership();
 
-  // Знаходимо Голову партії за посадою.
- 
-const chairman = leadership.find((member) => {
-  const position = member.position
-    ?.trim()
-    .toLocaleLowerCase("uk-UA");
-
-  return (
-    position === "голова партії" ||
-    position ===
-      "голова християнсько-демократичного союзу"
+  // Знаходимо Голову партії серед центрального керівництва.
+  const chairman = leadership.find(
+    (member) =>
+      member.level === "central" &&
+      isChairman(member.position)
   );
-});
 
+  // Інші члени центрального керівництва.
+  const centralLeadership = leadership
+    .filter(
+      (member) =>
+        member.level === "central" &&
+        member.id !== chairman?.id
+    )
+    .sort(
+      (a, b) =>
+        (a.sortOrder ?? 0) - (b.sortOrder ?? 0)
+    );
 
-  // Отримуємо URL фотографії з Payload CMS.
-  const chairmanPhoto =
-    chairman?.photo &&
-    typeof chairman.photo === "object" &&
-    chairman.photo.url
-      ? chairman.photo.url
-      : null;
-
-  const chairmanPhotoAlt =
-    chairman?.photo &&
-    typeof chairman.photo === "object" &&
-    chairman.photo.alt
-      ? chairman.photo.alt
-      : chairman
-        ? `Портрет: ${chairman.name}`
-        : "";
+  const chairmanPhoto = chairman
+    ? getPhoto(chairman.photo)
+    : null;
 
   return (
     <>
@@ -181,7 +210,7 @@ const chairman = leadership.find((member) => {
           </div>
         </section>
 
-        {/* КЕРІВНИЦТВО ПАРТІЇ — PAYLOAD CMS */}
+        {/* ГОЛОВА ПАРТІЇ — PAYLOAD CMS */}
 
         {chairman && (
           <section className="institution-section leadership-section">
@@ -190,7 +219,10 @@ const chairman = leadership.find((member) => {
                 {chairmanPhoto ? (
                   <img
                     src={chairmanPhoto}
-                    alt={chairmanPhotoAlt}
+                    alt={getPhotoAlt(
+                      chairman.photo,
+                      chairman.name
+                    )}
                     width={600}
                     height={800}
                     style={{
@@ -241,6 +273,73 @@ const chairman = leadership.find((member) => {
                   Контакти →
                 </Link>
               </div>
+            </div>
+          </section>
+        )}
+
+        {/* ІНШІ ЧЛЕНИ ЦЕНТРАЛЬНОГО КЕРІВНИЦТВА */}
+
+        {centralLeadership.length > 0 && (
+          <section className="section container">
+            <div className="section-intro">
+              <div>
+                <p className="eyebrow">
+                  Центральний рівень
+                </p>
+
+                <h2>Керівництво ХДС</h2>
+              </div>
+
+              <p className="section-intro-copy">
+                Персональний склад центрального
+                керівництва Християнсько-Демократичного
+                Союзу відповідно до опублікованих
+                офіційних відомостей.
+              </p>
+            </div>
+
+            <div className="values-grid">
+              {centralLeadership.map((member) => {
+                const photoUrl = getPhoto(member.photo);
+
+                return (
+                  <article
+                    className="value-card"
+                    key={member.id}
+                  >
+                    <div>
+                      {photoUrl ? (
+                        <img
+                          src={photoUrl}
+                          alt={getPhotoAlt(
+                            member.photo,
+                            member.name
+                          )}
+                          width={400}
+                          height={500}
+                          style={{
+                            display: "block",
+                            width: "100%",
+                            height: "auto",
+                            borderRadius: "8px",
+                            marginBottom: "20px",
+                          }}
+                        />
+                      ) : null}
+
+                      <p className="eyebrow">
+                        {member.position}
+                      </p>
+
+                      <h3>{member.name}</h3>
+
+                      {member.biography && (
+                        <p>{member.biography}</p>
+                      )}
+                    </div>
+                  </article>
+                );
+              })}
             </div>
           </section>
         )}
