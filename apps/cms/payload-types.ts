@@ -71,6 +71,16 @@ export interface Config {
     pages: Page;
     news: News;
     media: Media;
+    leadership: Leadership;
+    'party-organizations': PartyOrganization;
+    'governing-bodies': GoverningBody;
+    members: Member;
+    'body-memberships': BodyMembership;
+    'governance-decisions': GovernanceDecision;
+    meetings: Meeting;
+    'meeting-participants': MeetingParticipant;
+    votes: Vote;
+    'audit-log': AuditLog;
     'payload-kv': PayloadKv;
     'payload-locked-documents': PayloadLockedDocument;
     'payload-preferences': PayloadPreference;
@@ -82,6 +92,16 @@ export interface Config {
     pages: PagesSelect<false> | PagesSelect<true>;
     news: NewsSelect<false> | NewsSelect<true>;
     media: MediaSelect<false> | MediaSelect<true>;
+    leadership: LeadershipSelect<false> | LeadershipSelect<true>;
+    'party-organizations': PartyOrganizationsSelect<false> | PartyOrganizationsSelect<true>;
+    'governing-bodies': GoverningBodiesSelect<false> | GoverningBodiesSelect<true>;
+    members: MembersSelect<false> | MembersSelect<true>;
+    'body-memberships': BodyMembershipsSelect<false> | BodyMembershipsSelect<true>;
+    'governance-decisions': GovernanceDecisionsSelect<false> | GovernanceDecisionsSelect<true>;
+    meetings: MeetingsSelect<false> | MeetingsSelect<true>;
+    'meeting-participants': MeetingParticipantsSelect<false> | MeetingParticipantsSelect<true>;
+    votes: VotesSelect<false> | VotesSelect<true>;
+    'audit-log': AuditLogSelect<false> | AuditLogSelect<true>;
     'payload-kv': PayloadKvSelect<false> | PayloadKvSelect<true>;
     'payload-locked-documents': PayloadLockedDocumentsSelect<false> | PayloadLockedDocumentsSelect<true>;
     'payload-preferences': PayloadPreferencesSelect<false> | PayloadPreferencesSelect<true>;
@@ -219,12 +239,30 @@ export interface Media {
   id: number;
   alt: string;
   caption?: string | null;
+  cloudinaryPublicId?: string | null;
+  cloudinaryUrl?: string | null;
+  cloudinaryResourceType?: string | null;
+  cloudinaryFormat?: string | null;
+  cloudinaryVersion?: number | null;
+  cloudinaryType?: ('upload' | 'authenticated') | null;
+  /**
+   * Direct URL to the original file without transformations
+   */
+  originalUrl?: string | null;
+  /**
+   * URL with applied transformations
+   */
+  transformedUrl?: string | null;
+  _objectKey?: string | null;
   updatedAt: string;
   createdAt: string;
   url?: string | null;
   thumbnailURL?: string | null;
   filename?: string | null;
   mimeType?: string | null;
+  /**
+   * File size in bytes
+   */
   filesize?: number | null;
   width?: number | null;
   height?: number | null;
@@ -232,22 +270,446 @@ export interface Media {
   focalY?: number | null;
   sizes?: {
     thumbnail?: {
+      cloudinaryPublicId?: string | null;
+      cloudinaryUrl?: string | null;
+      cloudinaryResourceType?: string | null;
+      cloudinaryFormat?: string | null;
+      cloudinaryVersion?: number | null;
+      cloudinaryType?: ('upload' | 'authenticated') | null;
+      /**
+       * Direct URL to the original file without transformations
+       */
+      originalUrl?: string | null;
+      /**
+       * URL with applied transformations
+       */
+      transformedUrl?: string | null;
       url?: string | null;
       width?: number | null;
       height?: number | null;
       mimeType?: string | null;
+      /**
+       * File size in bytes
+       */
       filesize?: number | null;
       filename?: string | null;
     };
     card?: {
+      cloudinaryPublicId?: string | null;
+      cloudinaryUrl?: string | null;
+      cloudinaryResourceType?: string | null;
+      cloudinaryFormat?: string | null;
+      cloudinaryVersion?: number | null;
+      cloudinaryType?: ('upload' | 'authenticated') | null;
+      /**
+       * Direct URL to the original file without transformations
+       */
+      originalUrl?: string | null;
+      /**
+       * URL with applied transformations
+       */
+      transformedUrl?: string | null;
       url?: string | null;
       width?: number | null;
       height?: number | null;
       mimeType?: string | null;
+      /**
+       * File size in bytes
+       */
       filesize?: number | null;
       filename?: string | null;
     };
   };
+}
+/**
+ * Реєстр посад, обрань і призначень у Християнсько-Демократичному Союзі.
+ *
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "leadership".
+ */
+export interface Leadership {
+  id: number;
+  name: string;
+  biography?: string | null;
+  photo?: (number | null) | Media;
+  /**
+   * Зв'язок із єдиним реєстром осіб. Для історичних записів поле може залишатися незаповненим до перевірки.
+   */
+  person?: (number | null) | Member;
+  position: string;
+  /**
+   * Наприклад: president, senate_marshal, general_secretary.
+   */
+  positionCode?: string | null;
+  positionType?: ('elected' | 'appointed' | 'ex_officio' | 'acting' | 'other') | null;
+  level: 'central' | 'regional' | 'local' | 'primary';
+  organization?: (number | null) | PartyOrganization;
+  governingBody?: (number | null) | GoverningBody;
+  appointmentMethod?: ('election' | 'appointment' | 'ex_officio' | 'delegation' | 'acting_assignment' | 'other') | null;
+  appointmentDate?: string | null;
+  effectiveDate?: string | null;
+  termStart?: string | null;
+  termEnd?: string | null;
+  actingStatus?: boolean | null;
+  appointmentDocument?: (number | null) | Media;
+  predecessor?: (number | null) | Leadership;
+  successor?: (number | null) | Leadership;
+  terminationDate?: string | null;
+  terminationDocument?: (number | null) | Media;
+  terminationReason?: string | null;
+  appointmentStatus?: ('planned' | 'active' | 'completed' | 'terminated_early' | 'suspended' | 'cancelled') | null;
+  publicEmail?: string | null;
+  publicPhone?: string | null;
+  sortOrder?: number | null;
+  status: 'draft' | 'published';
+  updatedAt: string;
+  createdAt: string;
+}
+/**
+ * Єдиний реєстр членів Християнсько-Демократичного Союзу.
+ *
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "members".
+ */
+export interface Member {
+  id: number;
+  /**
+   * Унікальний реєстраційний номер члена ХДС. Не є публічним ідентифікатором.
+   */
+  membershipNumber?: string | null;
+  firstName: string;
+  lastName: string;
+  middleName?: string | null;
+  /**
+   * Використовується як заголовок запису та для публічного представлення.
+   */
+  displayName: string;
+  photo?: (number | null) | Media;
+  /**
+   * Конфіденційне персональне поле. Доступне лише автентифікованим користувачам CMS.
+   */
+  birthDate?: string | null;
+  /**
+   * Організація, до якої належить член ХДС. Історію переходів між організаціями надалі слід вести окремо.
+   */
+  partyOrganization?: (number | null) | PartyOrganization;
+  membershipDate?: string | null;
+  membershipBasis?: ('application' | 'restoration' | 'other') | null;
+  membershipStatus: 'applicant' | 'active' | 'suspended' | 'terminated' | 'historical';
+  terminationDate?: string | null;
+  publicBiography?: string | null;
+  publicEmail?: string | null;
+  publicPhone?: string | null;
+  publicationStatus: 'draft' | 'published';
+  updatedAt: string;
+  createdAt: string;
+}
+/**
+ * Організаційна структура Християнсько-демократичного союзу.
+ *
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "party-organizations".
+ */
+export interface PartyOrganization {
+  id: number;
+  name: string;
+  level: 'central' | 'regional' | 'local' | 'primary';
+  region?: string | null;
+  locality?: string | null;
+  /**
+   * Вкажіть організацію, з якою ця організація пов'язана відповідно до Статуту.
+   */
+  parentOrganization?: (number | null) | PartyOrganization;
+  /**
+   * Зазначайте статус на підставі документів. Для первинної організації статус юридичної особи не встановлюється.
+   */
+  legalEntityStatus?: ('yes' | 'no' | 'not_confirmed') | null;
+  description?: string | null;
+  contactEmail?: string | null;
+  status: 'draft' | 'published';
+  updatedAt: string;
+  createdAt: string;
+}
+/**
+ * Реєстр керівних органів і посад організаційної структури ХДС.
+ *
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "governing-bodies".
+ */
+export interface GoverningBody {
+  id: number;
+  name: string;
+  bodyType:
+    | 'general_assembly'
+    | 'president'
+    | 'vice_president'
+    | 'general_collegium'
+    | 'senate'
+    | 'sejm'
+    | 'general_treasury'
+    | 'general_treasurer'
+    | 'general_secretariat'
+    | 'general_secretary'
+    | 'ombudsman'
+    | 'general_inspection'
+    | 'other';
+  /**
+   * Заповнюйте для органів або посад, для яких належність до курії має значення.
+   */
+  curia?: ('senate' | 'sejm' | 'not_applicable') | null;
+  organization: number | PartyOrganization;
+  formationMethod?: ('election' | 'appointment' | 'ex_officio' | 'decision' | 'other') | null;
+  description?: string | null;
+  termStart?: string | null;
+  termEnd?: string | null;
+  /**
+   * Назва, номер і дата протоколу, рішення, постанови або наказу. Файл документа в цьому полі не зберігається.
+   */
+  supportingDocument?: string | null;
+  status: 'draft' | 'published';
+  updatedAt: string;
+  createdAt: string;
+}
+/**
+ * Реєстр членства осіб у керівних органах Християнсько-Демократичного Союзу.
+ *
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "body-memberships".
+ */
+export interface BodyMembership {
+  id: number;
+  person: number | Member;
+  body: number | GoverningBody;
+  membershipCategory: 'elected' | 'lifelong' | 'ex_officio' | 'appointed' | 'delegated' | 'other';
+  membershipBasis: 'election' | 'statutory_lifetime' | 'office' | 'appointment' | 'delegation' | 'other';
+  representationSource?:
+    | (
+        | 'direct_election'
+        | 'regional_representation'
+        | 'local_representation'
+        | 'ex_officio'
+        | 'lifetime'
+        | 'delegation'
+        | 'other'
+      )
+    | null;
+  representedOrganization?: (number | null) | PartyOrganization;
+  /**
+   * Заповнюється для членства за посадою (ex officio).
+   */
+  qualifyingPosition?: (number | null) | Leadership;
+  electionDate?: string | null;
+  validFrom: string;
+  validUntil?: string | null;
+  decisionReference?: string | null;
+  supportingDocument?: (number | null) | Media;
+  membershipStatus: 'active' | 'completed' | 'suspended' | 'terminated' | 'cancelled';
+  terminationDate?: string | null;
+  terminationReason?: string | null;
+  sortOrder?: number | null;
+  publicationStatus: 'draft' | 'published';
+  updatedAt: string;
+  createdAt: string;
+}
+/**
+ * Єдиний реєстр актів і рішень органів управління Християнсько-Демократичного Союзу.
+ *
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "governance-decisions".
+ */
+export interface GovernanceDecision {
+  id: number;
+  decisionNumber: string;
+  title: string;
+  decisionType:
+    'resolution' | 'decree' | 'edict' | 'directive' | 'order' | 'ordinance' | 'decision' | 'minutes' | 'other';
+  issuingBody?: (number | null) | GoverningBody;
+  issuingPerson?: (number | null) | Member;
+  issuingPosition?: (number | null) | Leadership;
+  decisionDate: string;
+  effectiveDate?: string | null;
+  subject?: string | null;
+  summary?: string | null;
+  relatedPerson?: (number | null) | Member;
+  relatedBody?: (number | null) | GoverningBody;
+  document?: (number | null) | Media;
+  additionalNotes?: string | null;
+  decisionStatus: 'draft' | 'adopted' | 'effective' | 'expired' | 'repealed' | 'superseded';
+  publicationStatus: 'draft' | 'published';
+  updatedAt: string;
+  createdAt: string;
+}
+/**
+ * Облік засідань керівних органів Християнсько-Демократичного Союзу.
+ *
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "meetings".
+ */
+export interface Meeting {
+  id: number;
+  title: string;
+  /**
+   * Офіційний порядковий номер або реєстраційний індекс засідання.
+   */
+  meetingNumber?: string | null;
+  governingBody: number | GoverningBody;
+  meetingType: 'regular' | 'extraordinary' | 'constituent' | 'reporting' | 'electoral' | 'joint' | 'other';
+  meetingDate: string;
+  endDate?: string | null;
+  meetingFormat: 'in_person' | 'remote' | 'hybrid';
+  location?: string | null;
+  remotePlatform?: string | null;
+  convener?: (number | null) | Member;
+  chairperson?: (number | null) | Member;
+  convocationDate?: string | null;
+  notificationDate?: string | null;
+  agenda?:
+    | {
+        itemNumber: number;
+        itemTitle: string;
+        itemDescription?: string | null;
+        rapporteur?: (number | null) | Member;
+        id?: string | null;
+      }[]
+    | null;
+  quorum?: {
+    requiredParticipants?: number | null;
+    registeredParticipants?: number | null;
+    quorumConfirmed?: boolean | null;
+    quorumNotes?: string | null;
+  };
+  minutes?: (number | null) | Media;
+  supportingDocuments?:
+    | {
+        document: number | Media;
+        description?: string | null;
+        id?: string | null;
+      }[]
+    | null;
+  meetingStatus: 'planned' | 'convened' | 'in_progress' | 'completed' | 'postponed' | 'cancelled';
+  meetingSummary?: string | null;
+  resultingDecisions?: (number | GovernanceDecision)[] | null;
+  additionalNotes?: string | null;
+  publicationStatus: 'draft' | 'published';
+  sortOrder?: number | null;
+  updatedAt: string;
+  createdAt: string;
+}
+/**
+ * Персоніфікований облік учасників засідань керівних органів ХДС.
+ *
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "meeting-participants".
+ */
+export interface MeetingParticipant {
+  id: number;
+  meeting: number | Meeting;
+  person: number | Member;
+  participationBasis: 'body_membership' | 'delegation' | 'ex_officio' | 'invitation' | 'other';
+  bodyMembership?: (number | null) | BodyMembership;
+  representedOrganization?: (number | null) | PartyOrganization;
+  qualifyingPosition?: (number | null) | Leadership;
+  participationRole: 'regular' | 'reserve_delegate' | 'guest' | 'rapporteur' | 'secretary' | 'observer';
+  votingRight?: boolean | null;
+  votingRightBasis?: ('body_membership' | 'statutory_authority' | 'delegation' | 'other') | null;
+  attendanceStatus: 'not_registered' | 'present' | 'absent' | 'left_early' | 'remote' | 'withdrawn';
+  registrationTime?: string | null;
+  departureTime?: string | null;
+  participationNotes?: string | null;
+  supportingDocument?: (number | null) | Media;
+  publicationStatus: 'draft' | 'published';
+  sortOrder?: number | null;
+  updatedAt: string;
+  createdAt: string;
+}
+/**
+ * Облік результатів голосувань керівних органів Християнсько-Демократичного Союзу.
+ *
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "votes".
+ */
+export interface Vote {
+  id: number;
+  title: string;
+  voteNumber?: string | null;
+  meeting: number | Meeting;
+  decision?: (number | null) | GovernanceDecision;
+  agendaItem?: string | null;
+  votingMethod: 'open' | 'roll_call' | 'secret' | 'electronic';
+  voteDate?: string | null;
+  eligibleVoters: number;
+  registeredVoters: number;
+  votesCast: number;
+  votesFor: number;
+  votesAgainst: number;
+  votesAbstained: number;
+  invalidBallots?: number | null;
+  thresholdType?: ('simple_majority' | 'absolute_majority' | 'qualified_majority' | 'unanimity' | 'other') | null;
+  /**
+   * Вноситься відповідно до Статуту або іншого документа, що регулює голосування.
+   */
+  requiredPercentage?: number | null;
+  votingResult: 'approved' | 'rejected' | 'deferred' | 'cancelled' | 'undetermined';
+  resultNotes?: string | null;
+  secretBallot?: {
+    ballotCount?: number | null;
+    returnedBallots?: number | null;
+    countingCommission?: string | null;
+    countingProtocol?: (number | null) | Media;
+  };
+  supportingDocument?: (number | null) | Media;
+  additionalNotes?: string | null;
+  publicationStatus: 'draft' | 'published';
+  sortOrder?: number | null;
+  updatedAt: string;
+  createdAt: string;
+}
+/**
+ * Системний журнал аудиту адміністративних та організаційних дій ХДС.
+ *
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "audit-log".
+ */
+export interface AuditLog {
+  id: number;
+  eventTitle: string;
+  action: 'create' | 'update' | 'delete' | 'login' | 'logout' | 'system' | 'other';
+  user?: (number | null) | User;
+  actorName?: string | null;
+  collectionName: string;
+  documentID?: string | null;
+  documentTitle?: string | null;
+  /**
+   * Попередні та нові значення змінених полів. Не зберігайте паролі, токени та інші секрети.
+   */
+  changes?:
+    | {
+        [k: string]: unknown;
+      }
+    | unknown[]
+    | string
+    | number
+    | boolean
+    | null;
+  requestInfo?: {
+    ipAddress?: string | null;
+    userAgent?: string | null;
+    requestID?: string | null;
+  };
+  eventStatus: 'success' | 'failure' | 'denied';
+  errorMessage?: string | null;
+  metadata?:
+    | {
+        [k: string]: unknown;
+      }
+    | unknown[]
+    | string
+    | number
+    | boolean
+    | null;
+  occurredAt: string;
+  updatedAt: string;
+  createdAt: string;
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
@@ -288,6 +750,46 @@ export interface PayloadLockedDocument {
     | ({
         relationTo: 'media';
         value: number | Media;
+      } | null)
+    | ({
+        relationTo: 'leadership';
+        value: number | Leadership;
+      } | null)
+    | ({
+        relationTo: 'party-organizations';
+        value: number | PartyOrganization;
+      } | null)
+    | ({
+        relationTo: 'governing-bodies';
+        value: number | GoverningBody;
+      } | null)
+    | ({
+        relationTo: 'members';
+        value: number | Member;
+      } | null)
+    | ({
+        relationTo: 'body-memberships';
+        value: number | BodyMembership;
+      } | null)
+    | ({
+        relationTo: 'governance-decisions';
+        value: number | GovernanceDecision;
+      } | null)
+    | ({
+        relationTo: 'meetings';
+        value: number | Meeting;
+      } | null)
+    | ({
+        relationTo: 'meeting-participants';
+        value: number | MeetingParticipant;
+      } | null)
+    | ({
+        relationTo: 'votes';
+        value: number | Vote;
+      } | null)
+    | ({
+        relationTo: 'audit-log';
+        value: number | AuditLog;
       } | null);
   globalSlug?: string | null;
   user: {
@@ -392,6 +894,15 @@ export interface NewsSelect<T extends boolean = true> {
 export interface MediaSelect<T extends boolean = true> {
   alt?: T;
   caption?: T;
+  cloudinaryPublicId?: T;
+  cloudinaryUrl?: T;
+  cloudinaryResourceType?: T;
+  cloudinaryFormat?: T;
+  cloudinaryVersion?: T;
+  cloudinaryType?: T;
+  originalUrl?: T;
+  transformedUrl?: T;
+  _objectKey?: T;
   updatedAt?: T;
   createdAt?: T;
   url?: T;
@@ -409,6 +920,14 @@ export interface MediaSelect<T extends boolean = true> {
         thumbnail?:
           | T
           | {
+              cloudinaryPublicId?: T;
+              cloudinaryUrl?: T;
+              cloudinaryResourceType?: T;
+              cloudinaryFormat?: T;
+              cloudinaryVersion?: T;
+              cloudinaryType?: T;
+              originalUrl?: T;
+              transformedUrl?: T;
               url?: T;
               width?: T;
               height?: T;
@@ -419,6 +938,14 @@ export interface MediaSelect<T extends boolean = true> {
         card?:
           | T
           | {
+              cloudinaryPublicId?: T;
+              cloudinaryUrl?: T;
+              cloudinaryResourceType?: T;
+              cloudinaryFormat?: T;
+              cloudinaryVersion?: T;
+              cloudinaryType?: T;
+              originalUrl?: T;
+              transformedUrl?: T;
               url?: T;
               width?: T;
               height?: T;
@@ -427,6 +954,290 @@ export interface MediaSelect<T extends boolean = true> {
               filename?: T;
             };
       };
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "leadership_select".
+ */
+export interface LeadershipSelect<T extends boolean = true> {
+  name?: T;
+  biography?: T;
+  photo?: T;
+  person?: T;
+  position?: T;
+  positionCode?: T;
+  positionType?: T;
+  level?: T;
+  organization?: T;
+  governingBody?: T;
+  appointmentMethod?: T;
+  appointmentDate?: T;
+  effectiveDate?: T;
+  termStart?: T;
+  termEnd?: T;
+  actingStatus?: T;
+  appointmentDocument?: T;
+  predecessor?: T;
+  successor?: T;
+  terminationDate?: T;
+  terminationDocument?: T;
+  terminationReason?: T;
+  appointmentStatus?: T;
+  publicEmail?: T;
+  publicPhone?: T;
+  sortOrder?: T;
+  status?: T;
+  updatedAt?: T;
+  createdAt?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "party-organizations_select".
+ */
+export interface PartyOrganizationsSelect<T extends boolean = true> {
+  name?: T;
+  level?: T;
+  region?: T;
+  locality?: T;
+  parentOrganization?: T;
+  legalEntityStatus?: T;
+  description?: T;
+  contactEmail?: T;
+  status?: T;
+  updatedAt?: T;
+  createdAt?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "governing-bodies_select".
+ */
+export interface GoverningBodiesSelect<T extends boolean = true> {
+  name?: T;
+  bodyType?: T;
+  curia?: T;
+  organization?: T;
+  formationMethod?: T;
+  description?: T;
+  termStart?: T;
+  termEnd?: T;
+  supportingDocument?: T;
+  status?: T;
+  updatedAt?: T;
+  createdAt?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "members_select".
+ */
+export interface MembersSelect<T extends boolean = true> {
+  membershipNumber?: T;
+  firstName?: T;
+  lastName?: T;
+  middleName?: T;
+  displayName?: T;
+  photo?: T;
+  birthDate?: T;
+  partyOrganization?: T;
+  membershipDate?: T;
+  membershipBasis?: T;
+  membershipStatus?: T;
+  terminationDate?: T;
+  publicBiography?: T;
+  publicEmail?: T;
+  publicPhone?: T;
+  publicationStatus?: T;
+  updatedAt?: T;
+  createdAt?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "body-memberships_select".
+ */
+export interface BodyMembershipsSelect<T extends boolean = true> {
+  person?: T;
+  body?: T;
+  membershipCategory?: T;
+  membershipBasis?: T;
+  representationSource?: T;
+  representedOrganization?: T;
+  qualifyingPosition?: T;
+  electionDate?: T;
+  validFrom?: T;
+  validUntil?: T;
+  decisionReference?: T;
+  supportingDocument?: T;
+  membershipStatus?: T;
+  terminationDate?: T;
+  terminationReason?: T;
+  sortOrder?: T;
+  publicationStatus?: T;
+  updatedAt?: T;
+  createdAt?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "governance-decisions_select".
+ */
+export interface GovernanceDecisionsSelect<T extends boolean = true> {
+  decisionNumber?: T;
+  title?: T;
+  decisionType?: T;
+  issuingBody?: T;
+  issuingPerson?: T;
+  issuingPosition?: T;
+  decisionDate?: T;
+  effectiveDate?: T;
+  subject?: T;
+  summary?: T;
+  relatedPerson?: T;
+  relatedBody?: T;
+  document?: T;
+  additionalNotes?: T;
+  decisionStatus?: T;
+  publicationStatus?: T;
+  updatedAt?: T;
+  createdAt?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "meetings_select".
+ */
+export interface MeetingsSelect<T extends boolean = true> {
+  title?: T;
+  meetingNumber?: T;
+  governingBody?: T;
+  meetingType?: T;
+  meetingDate?: T;
+  endDate?: T;
+  meetingFormat?: T;
+  location?: T;
+  remotePlatform?: T;
+  convener?: T;
+  chairperson?: T;
+  convocationDate?: T;
+  notificationDate?: T;
+  agenda?:
+    | T
+    | {
+        itemNumber?: T;
+        itemTitle?: T;
+        itemDescription?: T;
+        rapporteur?: T;
+        id?: T;
+      };
+  quorum?:
+    | T
+    | {
+        requiredParticipants?: T;
+        registeredParticipants?: T;
+        quorumConfirmed?: T;
+        quorumNotes?: T;
+      };
+  minutes?: T;
+  supportingDocuments?:
+    | T
+    | {
+        document?: T;
+        description?: T;
+        id?: T;
+      };
+  meetingStatus?: T;
+  meetingSummary?: T;
+  resultingDecisions?: T;
+  additionalNotes?: T;
+  publicationStatus?: T;
+  sortOrder?: T;
+  updatedAt?: T;
+  createdAt?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "meeting-participants_select".
+ */
+export interface MeetingParticipantsSelect<T extends boolean = true> {
+  meeting?: T;
+  person?: T;
+  participationBasis?: T;
+  bodyMembership?: T;
+  representedOrganization?: T;
+  qualifyingPosition?: T;
+  participationRole?: T;
+  votingRight?: T;
+  votingRightBasis?: T;
+  attendanceStatus?: T;
+  registrationTime?: T;
+  departureTime?: T;
+  participationNotes?: T;
+  supportingDocument?: T;
+  publicationStatus?: T;
+  sortOrder?: T;
+  updatedAt?: T;
+  createdAt?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "votes_select".
+ */
+export interface VotesSelect<T extends boolean = true> {
+  title?: T;
+  voteNumber?: T;
+  meeting?: T;
+  decision?: T;
+  agendaItem?: T;
+  votingMethod?: T;
+  voteDate?: T;
+  eligibleVoters?: T;
+  registeredVoters?: T;
+  votesCast?: T;
+  votesFor?: T;
+  votesAgainst?: T;
+  votesAbstained?: T;
+  invalidBallots?: T;
+  thresholdType?: T;
+  requiredPercentage?: T;
+  votingResult?: T;
+  resultNotes?: T;
+  secretBallot?:
+    | T
+    | {
+        ballotCount?: T;
+        returnedBallots?: T;
+        countingCommission?: T;
+        countingProtocol?: T;
+      };
+  supportingDocument?: T;
+  additionalNotes?: T;
+  publicationStatus?: T;
+  sortOrder?: T;
+  updatedAt?: T;
+  createdAt?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "audit-log_select".
+ */
+export interface AuditLogSelect<T extends boolean = true> {
+  eventTitle?: T;
+  action?: T;
+  user?: T;
+  actorName?: T;
+  collectionName?: T;
+  documentID?: T;
+  documentTitle?: T;
+  changes?: T;
+  requestInfo?:
+    | T
+    | {
+        ipAddress?: T;
+        userAgent?: T;
+        requestID?: T;
+      };
+  eventStatus?: T;
+  errorMessage?: T;
+  metadata?: T;
+  occurredAt?: T;
+  updatedAt?: T;
+  createdAt?: T;
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
