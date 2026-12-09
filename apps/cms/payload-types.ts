@@ -679,9 +679,6 @@ export interface AuditLog {
   collectionName: string;
   documentID?: string | null;
   documentTitle?: string | null;
-  /**
-   * Попередні та нові значення змінених полів. Не зберігайте паролі, токени та інші секрети.
-   */
   changes?:
     | {
         [k: string]: unknown;

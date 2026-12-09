@@ -27,10 +27,8 @@ export const AuditLog: CollectionConfig = {
         req.user &&
           (req.user as { role?: string }).role === "admin"
       ),
-
     create: () => false,
     update: () => false,
-
     delete: () => false,
   },
 
@@ -78,21 +76,17 @@ export const AuditLog: CollectionConfig = {
     {
       name: "documentID",
       type: "text",
-      label: "Ідентифікатор запису",
+      label: "Ідентифікатор документа",
     },
     {
       name: "documentTitle",
       type: "text",
-      label: "Назва об'єкта",
+      label: "Назва документа",
     },
     {
       name: "changes",
       type: "json",
-      label: "Зміни даних",
-      admin: {
-        description:
-          "Попередні та нові значення змінених полів. Не зберігайте паролі, токени та інші секрети.",
-      },
+      label: "Зміни документа",
     },
     {
       name: "requestInfo",
